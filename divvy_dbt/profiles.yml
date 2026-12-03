@@ -1,0 +1,27 @@
+# dbt connection profile. Contains NO secrets: every value comes from
+# environment variables loaded from the repo's .env file (see README).
+# Pick the target with DBT_TARGET=password (default) or DBT_TARGET=keypair.
+divvy:
+  target: "{{ env_var('DBT_TARGET', 'password') }}"
+  outputs:
+    password:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD', '') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'DIVVY_ROLE') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'DIVVY_WH') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'DIVVY_DB') }}"
+      schema: STAGING
+      threads: 4
+    keypair:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH', '') }}"
+      private_key_passphrase: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PASSPHRASE', '') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'DIVVY_ROLE') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'DIVVY_WH') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'DIVVY_DB') }}"
+      schema: STAGING
+      threads: 4

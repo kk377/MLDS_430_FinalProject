@@ -1,0 +1,30 @@
+name: divvy
+version: "1.0.0"
+config-version: 2
+profile: divvy
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Where the raw trips table lives.
+  # Fivetran S3 connector: set trips_schema to the destination schema you chose
+  # in Fivetran (e.g. DIVVY_S3) and trips_table to the table name you chose.
+  # Backup loader (load_trips_snowflake.py): leave as RAW / DIVVY_TRIPS.
+  trips_database: DIVVY_DB
+  trips_schema: RAW
+  trips_table: DIVVY_TRIPS
+  start_date: "2026-01-01"
+  end_date: "2026-06-30"
+
+models:
+  divvy:
+    staging:
+      +materialized: view
+      +schema: STAGING
+    marts:
+      +materialized: table
+      +schema: MARTS

@@ -1,0 +1,25 @@
+# secrets
+.env
+*.p8
+*.pem
+
+# data downloaded by extract/download_divvy.py
+data/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# dbt
+divvy_dbt/target/
+divvy_dbt/dbt_packages/
+divvy_dbt/logs/
+logs/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+.user.yml

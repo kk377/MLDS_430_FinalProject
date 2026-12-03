@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: divvy
+    description: Divvy trip files (public S3), loaded by Fivetran or the backup loader.
+    database: "{{ var('trips_database') }}"
+    schema: "{{ var('trips_schema') }}"
+    tables:
+      - name: trips
+        identifier: "{{ var('trips_table') }}"
+        description: One row per ride, all columns as delivered in Divvy's monthly CSVs.
+        columns:
+          - name: ride_id
+            description: Divvy's ride identifier (has a few duplicates in the raw files).
+
+  - name: raw
+    description: Data loaded by the Python API scripts in extract/.
+    database: "{{ env_var('SNOWFLAKE_DATABASE', 'DIVVY_DB') }}"
+    schema: RAW
+    tables:
+      - name: stations
+        identifier: STATIONS
+        description: Divvy GBFS station_information feed (current snapshot), loaded by extract/load_stations.py.
+      - name: weather_daily
+        identifier: WEATHER_DAILY
+        description: NOAA NCEI daily summaries for Chicago O'Hare (USW00094846), loaded by extract/load_weather.py.

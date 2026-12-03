@@ -1,0 +1,8 @@
+requests>=2.31
+pandas>=2.0
+python-dotenv>=1.0
+boto3>=1.34
+snowflake-connector-python[pandas]>=3.12
+dbt-snowflake>=1.8,<2.0
+streamlit>=1.48
+plotly>=5.24

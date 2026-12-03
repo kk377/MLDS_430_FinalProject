@@ -1,0 +1,114 @@
+version: 2
+
+models:
+  - name: dim_station
+    description: >
+      One row per station ID found in the trip data, matched to the GBFS feed on
+      short_name (then station name) for official name, coordinates and capacity.
+    columns:
+      - name: station_id
+        description: Station ID as used in the trip data (primary key).
+        data_tests: [unique, not_null]
+      - name: gbfs_match_method
+        description: How the station was matched to GBFS - short_name, name or unmatched.
+        data_tests:
+          - accepted_values:
+              values: ["short_name", "name", "unmatched"]
+      - name: capacity
+        description: Number of docks (null if the station is not in the current GBFS feed).
+
+  - name: dim_date
+    description: Calendar table, one row per day from the first to the last ride.
+    columns:
+      - name: date_day
+        description: Calendar date (primary key).
+        data_tests: [unique, not_null]
+      - name: season
+        description: Meteorological season (Winter = Dec-Feb).
+        data_tests:
+          - accepted_values:
+              values: ["Winter", "Spring", "Summer", "Fall"]
+
+  - name: dim_weather_day
+    description: Daily weather at Chicago O'Hare with temperature bands and rain/snow flags.
+    columns:
+      - name: weather_date
+        description: Calendar date (primary key).
+        data_tests: [unique, not_null]
+      - name: temp_band
+        description: Average-temperature band, prefixed with a number so it sorts correctly.
+      - name: precip_category
+        description: Snow, Heavy rain (>= 0.25 in), Light rain or Dry.
+
+  - name: fct_trips
+    description: One row per ride with keys to the dimensions, duration and distance.
+    columns:
+      - name: ride_id
+        description: Unique ride identifier (primary key).
+        data_tests: [unique, not_null]
+      - name: ride_date
+        description: Date the ride started (Chicago time).
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_day
+          - relationships:
+              to: ref('dim_weather_day')
+              field: weather_date
+              config:
+                severity: warn   # NOAA can lag a few days behind the latest trips
+      - name: start_station_id
+        description: Start station (null for e-bikes picked up away from a station).
+        data_tests:
+          - relationships:
+              to: ref('dim_station')
+              field: station_id
+      - name: end_station_id
+        description: End station (null for e-bikes left away from a station).
+        data_tests:
+          - relationships:
+              to: ref('dim_station')
+              field: station_id
+      - name: rider_type
+        description: member or casual.
+        data_tests:
+          - accepted_values:
+              values: ["member", "casual"]
+      - name: duration_min
+        description: Ride length in minutes.
+      - name: distance_mi
+        description: Straight-line distance between start and end points, in miles.
+
+  - name: fct_daily_rides
+    description: >
+      Rides per day by rider type and bike type, joined to calendar and weather.
+      Main table for the weather analysis. Average duration = SUM(total_duration_min) / SUM(rides).
+    columns:
+      - name: rides
+        description: Number of rides.
+        data_tests: [not_null]
+      - name: temp_avg_f
+        description: Average daily temperature (°F).
+
+  - name: fct_hourly_rides
+    description: Rides per date and hour of day by rider type and bike type, for the hour x weekday heatmap.
+    columns:
+      - name: start_hour
+        description: Hour of day the ride started (0-23).
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+              quote: false
+
+  - name: fct_station_daily
+    description: Rides started and ended per station per day, with station coordinates for the map.
+    columns:
+      - name: station_id
+        description: Station ID (joins to dim_station).
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_station')
+              field: station_id

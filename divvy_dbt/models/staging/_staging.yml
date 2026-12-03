@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_trips
+    description: >
+      Cleaned Divvy rides. Columns renamed and cast, duplicates removed, rides shorter
+      than 1 minute or longer than 24 hours removed. Adds date, hour and weekday keys.
+    columns:
+      - name: ride_id
+        description: Unique ride identifier.
+        data_tests: [unique, not_null]
+      - name: rider_type
+        description: member (annual pass) or casual (single ride / day pass).
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["member", "casual"]
+      - name: bike_type
+        description: classic_bike, electric_bike or electric_scooter.
+        data_tests: [not_null]
+      - name: duration_min
+        description: Ride length in minutes (1 to 1440).
+      - name: start_station_id
+        description: Station ID as written in the trip files. Null for e-bikes locked away from a station.
+
+  - name: stg_stations
+    description: Current Divvy stations from the GBFS station_information feed.
+    columns:
+      - name: gbfs_station_id
+        description: GBFS station_id (internal Lyft ID).
+        data_tests: [unique, not_null]
+      - name: short_name
+        description: Public station code; matches station IDs in the trip data.
+      - name: capacity
+        description: Number of docks.
+
+  - name: stg_weather
+    description: Daily weather at Chicago O'Hare from NOAA (°F, inches, mph).
+    columns:
+      - name: weather_date
+        description: Calendar date.
+        data_tests: [unique, not_null]
+      - name: temp_avg_f
+        description: Average of the daily max and min temperature.
