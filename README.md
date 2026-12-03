@@ -116,12 +116,12 @@ Streamlit app with sidebar filters (date range, rider type, bike type):
 
 Based on 2,451,955 Divvy rides from January to June 2026, joined with daily NOAA weather for Chicago:
 
-1. **Temperature is the strongest driver of ridership.** Daily rides rise almost linearly with temperature: every 10°F warmer adds about **3,800 rides per day** (linear fit, r = 0.88). Ridership grows several-fold from the coldest January days to warm June days.
+1. **Temperature is the strongest driver of ridership.** Daily rides rise almost linearly with temperature: every 10°F warmer adds about **3,800 rides per day** (linear fit, r = 0.88). Ridership grows from a few thousand rides a day in January to over 30,000 on warm June days.
 
-2. **Rain and snow cut ridership, but raw averages hide it.** Comparing averages directly makes rainy days look *busier* than dry days, because most rain falls in the warmer spring months while many dry days are cold winter days. After controlling for temperature and weekends, a rain or snow day has about **[−XX%] fewer rides** than a dry day at the same temperature.
+2. **Rain and snow cut ridership by about 22%, but raw averages hide it.** A simple comparison makes rainy days look *busier* than dry days, because most rain falls in the warmer spring months while many dry days are cold winter days. After controlling for temperature and weekends, a rain or snow day has about **22% fewer rides**.
 
-3. **Members commute; casual riders ride for leisure.** Members account for **[XX%]** of rides and show clear weekday peaks at **[8] AM** and **[5] PM**. Casual riders ride most on **weekend afternoons**, and their rides are longer on average.
+3. **Rain hurts most on mild days.** Comparing days in the same temperature band, wet days between 50°F and 69°F have about **a third fewer rides** than dry days (≈14,800 vs. ≈21,800). The gap is much smaller below freezing and above 70°F.
 
-4. **Demand concentrates downtown and along the lakefront.** The busiest stations are **[Station 1]**, **[Station 2]** and **[Station 3]**. The net-flow map shows which stations steadily lose or gain bikes, which points to where rebalancing trucks are needed most.
+4. **Members dominate and commute.** Members take **67%** of all rides and ride at weekday morning and evening commute hours; casual riders ride most on weekend afternoons. The average ride lasts **14.1 minutes**.
 
-**Data quality notes:** 97.3% of raw rides passed cleaning (duplicates and rides under 1 minute or over 24 hours were removed), and 97.5% of stations seen in the trip data were matched to the official GBFS station list.
+**Data quality:** 97.3% of raw rides passed cleaning (duplicates and rides under 1 minute or over 24 hours were removed), and 97.5% of stations seen in the trip data were matched to the official GBFS station list.
