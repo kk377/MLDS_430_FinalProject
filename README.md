@@ -111,10 +111,6 @@ Streamlit app with sidebar filters (date range, rider type, bike type):
 - **Time of day** – hour × weekday heatmaps for members and casual riders, hourly ride-share profiles
 - **Stations** – map sized by rides started and colored by net bike flow, top-15 stations table
 
-![dashboard](dashboard/dashboard.png)
-
-![dbt lineage](dashboard/dbt_lineage.png)
-
 
 ## Key findings
 
